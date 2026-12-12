@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Levi's Illustrated Worlds — Collection & Print Guide</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --bg-elev: #171a21;
+      --bg-card: #15181f;
+      --bg-hover: #1e222c;
+      --ink: #f4f1ea;
+      --ink-dim: #9da4b3;
+      --ink-faint: #6c7383;
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --accent: #e5b354;
+      --accent-ink: #15120b;
+      --fav: #e85d75;
+      --puz200: #4ea8de;
+      --puz500: #7b8cde;
+      --poster: #52b788;
+      --skip: #8d94a5;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      overscroll-behavior-y: none;
+    }
+
+    /* Header */
+    .top-header {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 16px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-dim);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-materials {
+      appearance: none;
+      border: 1px solid rgba(229, 179, 84, 0.45);
+      background: rgba(229, 179, 84, 0.12);
+      color: #f6d58e;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 8px 13px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-materials:hover { background: rgba(229, 179, 84, 0.2); }
+    .btn-materials.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .view-toggle {
+      display: inline-flex;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 3px;
+    }
+    .view-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .view-btn.active {
+      background: #282d3a;
+      color: var(--ink);
+    }
+
+    /* Sticky Filter Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 17, 21, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .sticky-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .filter-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--bg-elev);
+      color: var(--ink-dim);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .cat-pill:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .cat-pill.active {
+      background: var(--ink);
+      color: #101216;
+      border-color: var(--ink);
+    }
+    .cat-pill .cnt {
+      opacity: 0.7;
+      font-weight: 500;
+      margin-left: 3px;
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 420px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg-elev);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 0.88rem;
+      padding: 7px 32px 7px 12px;
+      border-radius: 8px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--accent); }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: transparent;
+      color: var(--ink-dim);
+      font-size: 1rem;
+      cursor: pointer;
+      display: none;
+      padding: 2px 6px;
+    }
+    .result-meta {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 16px 16px 100px;
+    }
+
+    /* Poster Grid */
+    .poster-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 720px) {
+      .poster-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+    @media (min-width: 1120px) {
+      .poster-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    /* Big Scroll 1-Col Mode */
+    .poster-grid.big-scroll {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 820px;
+      margin: 0 auto;
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+    .card:hover { border-color: var(--line-strong); }
+    .card.is-skipped { opacity: 0.48; }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      background: #101319;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+    .card-img-wrap.ratio-v { aspect-ratio: 2 / 3; }
+    .card-img-wrap.ratio-h { aspect-ratio: 3 / 2; }
+    .poster-grid.big-scroll .card-img-wrap.ratio-v,
+    .poster-grid.big-scroll .card-img-wrap.ratio-h {
+      aspect-ratio: auto;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .poster-grid.big-scroll .card-img {
+      height: auto;
+      object-fit: contain;
+    }
+
+    .id-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(12, 14, 18, 0.82);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(255,255,255,0.14);
+      pointer-events: none;
+    }
+    .new-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(229, 179, 84, 0.92);
+      color: #15120b;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      pointer-events: none;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .rug-dot {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #52b788;
+      color: #0b1912;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 10px 11px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      justify-content: space-between;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+    .poster-grid.big-scroll .card-title {
+      font-size: 1.08rem;
+    }
+    .card-note {
+      margin: 2px 0 0;
+      font-size: 0.75rem;
+      color: var(--ink-dim);
+    }
+
+    /* Tag Buttons on Card */
+    .tag-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding-top: 2px;
+    }
+    .tag-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--ink-dim);
+      font-size: 0.71rem;
+      font-weight: 600;
+      padding: 4px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.12s ease;
+      line-height: 1.1;
+    }
+    .tag-btn:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+    .tag-btn.on-fav { background: rgba(232, 93, 117, 0.2); border-color: var(--fav); color: #ff9ebb; }
+    .tag-btn.on-p200 { background: rgba(78, 168, 222, 0.2); border-color: var(--puz200); color: #9ad4f5; }
+    .tag-btn.on-p500 { background: rgba(123, 140, 222, 0.22); border-color: var(--puz500); color: #b8c2ff; }
+    .tag-btn.on-poster { background: rgba(82, 183, 136, 0.2); border-color: var(--poster); color: #95e6be; }
+    .tag-btn.on-skip { background: rgba(141, 148, 165, 0.22); border-color: var(--skip); color: #d0d5df; }
+
+    /* Physical Prints & Real Sizes View */
+    .materials-section {
+      display: none;
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+    .materials-section.active { display: block; }
+
+    .mat-hero-box {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .mat-h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+    .mat-lead {
+      margin: 0 0 14px;
+      color: var(--ink-dim);
+      font-size: 0.92rem;
+    }
+    .scale-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 860px) {
+      .scale-pair { grid-template-columns: 1fr 1fr; }
+    }
+    .mat-photo-card {
+      background: #101218;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .mat-photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .mat-cap {
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: var(--ink-dim);
+      border-top: 1px solid var(--line);
+    }
+
+    .format-block {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .format-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .format-title {
+      margin: 0;
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .format-price {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: rgba(229, 179, 84, 0.12);
+      border: 1px solid rgba(229, 179, 84, 0.3);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .format-desc {
+      margin: 0 0 14px;
+      font-size: 0.9rem;
+      color: var(--ink-dim);
+    }
+    .photo-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .photo-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 980px) {
+      .photo-grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* Sticky Bottom Picks Bar */
+    .picks-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: rgba(22, 25, 33, 0.96);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(229, 179, 84, 0.45);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      border-radius: 999px;
+      padding: 8px 14px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 24px);
+    }
+    .picks-dock.visible { display: inline-flex; }
+    .picks-summary-text {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .dock-btn {
+      appearance: none;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .dock-btn.secondary {
+      background: #282d3a;
+      color: var(--ink);
+      border: 1px solid var(--line-strong);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 10, 13, 0.96);
+      display: none;
+      flex-direction: column;
+    }
+    .lightbox.open { display: flex; }
+
+    .lb-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(15, 17, 21, 0.9);
+    }
+    .lb-title-wrap {
+      min-width: 0;
+    }
+    .lb-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .lb-sub {
+      font-size: 0.76rem;
+      color: var(--ink-dim);
+    }
+    .lb-controls {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .lb-btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: #20242f;
+      color: var(--ink);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .lb-btn.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .lb-stage {
+      flex: 1;
+      position: relative;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .lb-stage.zoomed {
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+    .lb-img {
+      max-width: 100%;
+      max-height: calc(100vh - 135px);
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: zoom-in;
+      user-select: none;
+    }
+    .lb-stage.zoomed .lb-img {
+      max-width: none;
+      max-height: none;
+      width: 1280px;
+      cursor: zoom-out;
+    }
+    .lb-stage.zoomed .lb-img.horiz {
+      width: 1680px;
+    }
+
+    .lb-nav-arrow {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 110;
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: rgba(20, 23, 30, 0.82);
+      color: #fff;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    @media (max-width: 600px) {
+      .lb-nav-arrow { width: 36px; height: 36px; font-size: 1rem; }
+      .lb-prev { left: 6px; }
+      .lb-next { right: 6px; }
+    }
+
+    .lb-bottom {
+      padding: 9px 14px calc(9px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      background: rgba(15, 17, 21, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .lb-bottom .tag-btn {
+      font-size: 0.8rem;
+      padding: 6px 11px;
+    }
+
+    /* Picks Modal */
+    .picks-modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .picks-modal-bg.open { display: flex; }
+    .picks-modal {
+      background: var(--bg-elev);
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      max-width: 580px;
+      width: 100%;
+      padding: 18px;
+      max-height: 86vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .picks-textarea {
+      width: 100%;
+      min-height: 170px;
+      background: #0f1115;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--ink);
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      padding: 10px;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      background: #52b788;
+      color: #091811;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div>
+      <h1 class="brand-title">Levi’s 115 Illustrated Worlds</h1>
+      <p class="brand-sub">Tap any artwork to zoom &amp; read badges · Tag favourites for Puzzles &amp; Wall Posters (all worlds print as Waterproof Sheets unless skipped)</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" id="btnMaterials" class="btn-materials">📏 Print Sizes &amp; Real Photos</button>
+      <div class="view-toggle" id="viewToggleWrap">
+        <button type="button" class="view-btn active" data-view="grid">Grid</button>
+        <button type="button" class="view-btn" data-view="scroll">Big Scroll</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="sticky-nav">
+    <div class="sticky-inner">
+      <div class="filter-row" id="categoryRow"></div>
+      <div class="search-row" id="searchRow">
+        <div class="search-wrap">
+          <input type="search" id="searchInput" class="search-input" placeholder="Search #ID or topic (e.g. Bluey, Slovakia, Volpino, Trains, 72)..." />
+          <button type="button" id="searchClear" class="search-clear" aria-label="Clear search">✕</button>
+        </div>
+        <div class="result-meta" id="resultMeta">Showing 115 worlds</div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-wrap">
+    <!-- PHYSICAL PRINTS & REAL SIZES SECTION -->
+    <section id="materialsSection" class="materials-section">
+      <div class="mat-hero-box">
+        <h2 class="mat-h2">How Big Everything Is in Real Life</h2>
+        <p class="mat-lead">Side-by-side scale using a 6' 1.5" (187 cm) adult, a 17" Predator laptop, a Nintendo Switch 2, and a Google Pixel 8 phone — tap any photo to zoom.</p>
+        <div class="scale-pair">
+          <div class="mat-photo-card" data-mat-img="materials/scale_room.webp" data-mat-title="All 4 Print Formats in a Real Room">
+            <img src="materials/scale_room.webp" alt="Room scale visual" loading="lazy" />
+            <div class="mat-cap"><strong>Room Scale View:</strong> 150×180 cm Floor Play Rug, 50×75 &amp; 70×100 cm Wall Posters, 36×48 cm Jigsaw Puzzle, and 28×42 cm Portable Waterproof Sheet.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/scale_chart.webp" data-mat-title="Exact Reference Scale Chart (6'1.5&quot; Adult, 17&quot; Laptop, Switch 2, Pixel 8)">
+            <img src="materials/scale_chart.webp" alt="Exact scale comparison chart" loading="lazy" />
+            <div class="mat-cap"><strong>Exact Reference Chart:</strong> Compared directly against 6' 1.5" height, 17" Predator laptop, Nintendo Switch 2, and Google Pixel 8.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Waterproof Sheets -->
+      <div class="format-block">
+        <div class="format-header">
+          <h3 class="format-title">1. Portable Double-Sided Waterproof Sheets — 28 × 42 cm (~30% Bigger Than A4)</h3>
+          <span class="format-price">~€4 / sheet · All Worlds Printed Same-Art Both Sides</span>
+        </div>
+        <p class="format-desc">Printed locally in Bratislava (Expresta.sk) on solid <strong>0.30 mm / 370 gsm tear-proof waterproof synthetic polymer</strong> (Matný Plast) with <strong>anti-scratch matte laminate</strong> and <strong>child-safe rounded corners</strong> — NOT cheap office pouch lamination with clear plastic borders that peel.</p>
+        <div class="photo-grid-3">
+          <div class="mat-photo-card" data-mat-img="materials/sheet_in_hand.webp" data-mat-title="Full-Size Colorful Synthetic Sheets Held Upright in One Hand">
+            <img src="materials/sheet_in_hand.webp" alt="Full size waterproof sheets in hand" loading="lazy" />
+            <div class="mat-cap">Stands upright without flopping like paper, yet flexes smoothly into a backpack or car seat pocket.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/sheet_expresta.webp" data-mat-title="Expresta Anti-Scratch Matte Illustrated Sheet &amp; Rounded Corner Macro">
+            <img src="materials/sheet_expresta.webp" alt="Expresta matte kids illustration closeup" loading="lazy" />
+            <div class="mat-cap">Actual Expresta Bratislava anti-scratch matte finish on colourful children's illustration + die-cut rounded corner.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/sheet_illustrated.webp" data-mat-title="Crisp Tiny Labels &amp; Linework on Matte White Synthetic Polymer">
+            <img src="materials/sheet_illustrated.webp" alt="Illustrated synthetic sheet closeup" loading="lazy" />
+            <div class="mat-cap">Zero window glare and razor-sharp small labels on smooth matte white synthetic stock.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/sheet_tear.webp" data-mat-title="Two-Hand Tear Test — Cannot Be Ripped by Hand">
+            <img src="materials/sheet_tear.webp" alt="Two hand tear test" loading="lazy" />
+            <div class="mat-cap">Two-hand pull test: solid polyester core will not rip or dog-ear even with daily toddler carry.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/sheet_scrub.webp" data-mat-title="100% Waterproof — Wipe Juice, Mud, or Sticky Fingers Under the Tap">
+            <img src="materials/sheet_scrub.webp" alt="Wet sponge scrub test" loading="lazy" />
+            <div class="mat-cap">100% waterproof all the way through the edge — rinse under tap water or wipe clean with a wet sponge.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/sheet_pouch_bad.webp" data-mat-title="Flush Solid Synthetic Polymer vs. Cheap Pouch Lamination (What We Avoid)">
+            <img src="materials/sheet_pouch_bad.webp" alt="Flush synthetic vs pouch lamination" loading="lazy" />
+            <div class="mat-cap">Flush solid polymer sheet (no clear plastic lip) vs. cheap copy-shop pouch lamination that bubbles and peels.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Jigsaw Puzzles -->
+      <div class="format-block">
+        <div class="format-header">
+          <h3 class="format-title">2. Custom Jigsaw Puzzles — 36 × 48 cm Board (200-Piece vs. 500-Piece)</h3>
+          <span class="format-price">200-pc €26 · 500-pc €29 (puzzleYOU)</span>
+        </div>
+        <p class="format-desc">Both 200-piece and 500-piece share the exact same <strong>36 × 48 cm</strong> finished board size on thick <strong>2.25 mm German blueboard</strong> with zero-glare linen finish and a custom printed gift box — only the piece size changes.</p>
+        <div class="scale-pair" style="margin-bottom:12px;">
+          <div class="mat-photo-card" data-mat-img="materials/puz_scale.webp" data-mat-title="200-Piece (3.4×3.2 cm) vs 500-Piece (2.4×1.9 cm) Next to Google Pixel 8">
+            <img src="materials/puz_scale.webp" alt="200 vs 500 piece size next to Pixel 8" loading="lazy" />
+            <div class="mat-cap"><strong>200-pc</strong> = chunky ~3.3 cm pieces (solo 3.5–4 yr sweet spot, 1 badge per piece). <strong>500-pc</strong> = smaller ~2.1 cm pieces (family floor/table project).</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/puz_cut.webp" data-mat-title="Die-Cut Grid Overlay on Illustrated Artwork (200-pc vs 500-pc)">
+            <img src="materials/puz_cut.webp" alt="200 vs 500 cut overlay" loading="lazy" />
+            <div class="mat-cap">How the 200-piece vs. 500-piece die-cut lines land across the badges and characters.</div>
+          </div>
+        </div>
+        <div class="photo-grid-3">
+          <div class="mat-photo-card" data-mat-img="materials/puz_edge.webp" data-mat-title="Thick 2.25 mm Ravensburger-Grade Blueboard Piece Edge">
+            <img src="materials/puz_edge.webp" alt="2.25mm blueboard edge macro" loading="lazy" />
+            <div class="mat-cap">2.25 mm rigid blueboard core that snaps flat and never bends.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/puz_linen.webp" data-mat-title="Zero-Glare Embossed Linen Puzzle Texture">
+            <img src="materials/puz_linen.webp" alt="Embossed linen finish macro" loading="lazy" />
+            <div class="mat-cap">Fine linen embossing prevents ceiling-light glare while assembling on the floor or table.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/puz_box.webp" data-mat-title="Custom Printed Rigid Gift Box Included With Every Puzzle">
+            <img src="materials/puz_box.webp" alt="Custom printed puzzle box" loading="lazy" />
+            <div class="mat-cap">Arrives in a sturdy custom box printed with the full artwork on the lid.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Wall Posters -->
+      <div class="format-block">
+        <div class="format-header">
+          <h3 class="format-title">3. Archival 100% Cotton Fine-Art Wall Posters — 50 × 75 cm or 70 × 100 cm XL</h3>
+          <span class="format-price">50×75 cm ~€45 · 70×100 cm XL ~€78</span>
+        </div>
+        <p class="format-desc">Museum-weight <strong>308–320 gsm 100% cotton rag</strong> (Hahnemühle Photo Rag / Fomei Cotton Smooth) printed with 12-ink archival pigments — rich painterly gouache blacks with zero plastic sheen from any window angle.</p>
+        <div class="photo-grid-3">
+          <div class="mat-photo-card" data-mat-img="materials/poster_closeup.webp" data-mat-title="12-Ink Pigment Print on 100% Cotton Fine-Art Rag">
+            <img src="materials/poster_closeup.webp" alt="Cotton fine art illustration closeup" loading="lazy" />
+            <div class="mat-cap">Velvety watercolor-paper feel that makes digital gouache look hand-painted.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/poster_hands.webp" data-mat-title="Heavy 320 gsm Cotton Sheet Weight">
+            <img src="materials/poster_hands.webp" alt="320gsm cotton sheet thickness" loading="lazy" />
+            <div class="mat-cap">Thick 320 gsm cotton cardstock feel — hangs flat without rippling.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/poster_glare.webp" data-mat-title="Zero Specular Glare Under Direct Spotlight">
+            <img src="materials/poster_glare.webp" alt="Zero glare under spotlight" loading="lazy" />
+            <div class="mat-cap">Readable from every angle in a sunlit bedroom without shiny reflections.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Floor Play Rug -->
+      <div class="format-block">
+        <div class="format-header">
+          <h3 class="format-title">4. Large Floor Play Rug — 150 × 180 cm (Locked for #00 World Landforms)</h3>
+          <span class="format-price">€299 · Bannerstop Germany (Fußmatte Premium)</span>
+        </div>
+        <p class="format-desc">Dense <strong>4 mm cut-pile polyamide velour</strong> (2.2 kg/m²) ordered <strong>borderless (Ohne Gummirand)</strong> so the ocean and beaches bleed edge-to-edge, backed with heavy non-slip nitrile rubber (machine-washable).</p>
+        <div class="photo-grid-3">
+          <div class="mat-photo-card" data-mat-img="materials/rug_floor.webp" data-mat-title="Borderless Full-Bleed Cut-Pile Play Rug Flat on Hardwood Floor">
+            <img src="materials/rug_floor.webp" alt="Borderless rug on floor" loading="lazy" />
+            <div class="mat-cap">Edge-to-edge artwork with zero black office-mat rubber border.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/rug_macro.webp" data-mat-title="Dense 4 mm Cut-Pile Velour &amp; Crisp Printed Detail">
+            <img src="materials/rug_macro.webp" alt="4mm velour pile macro" loading="lazy" />
+            <div class="mat-cap">Short, dense 4 mm velour pile keeps text labels legible while soft under knees and toy cars.</div>
+          </div>
+          <div class="mat-photo-card" data-mat-img="materials/rug_edge.webp" data-mat-title="Non-Slip Nitrile Rubber Backing (Ohne Gummirand)">
+            <img src="materials/rug_edge.webp" alt="Borderless corner backing" loading="lazy" />
+            <div class="mat-cap">Heavy skid-proof rubber underside lies flat without curling corners.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 115 POSTERS GRID / SCROLL -->
+    <section id="gallerySection">
+      <div id="posterGrid" class="poster-grid"></div>
+    </section>
+  </main>
+
+  <!-- Floating Picks Dock -->
+  <div id="picksDock" class="picks-dock">
+    <span id="picksSummaryText" class="picks-summary-text">0 picks</span>
+    <button type="button" id="btnOpenPicks" class="dock-btn">View / Share Picks</button>
+  </div>
+
+  <!-- Full-Res Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <div class="lb-top">
+      <div class="lb-title-wrap">
+        <div id="lbTitle" class="lb-title"></div>
+        <div id="lbSub" class="lb-sub"></div>
+      </div>
+      <div class="lb-controls">
+        <button type="button" id="lbZoomBtn" class="lb-btn">🔍 Zoom 2×</button>
+        <button type="button" id="lbCloseBtn" class="lb-btn">✕ Close</button>
+      </div>
+    </div>
+    <button type="button" id="lbPrev" class="lb-nav-arrow lb-prev" aria-label="Previous">‹</button>
+    <button type="button" id="lbNext" class="lb-nav-arrow lb-next" aria-label="Next">›</button>
+    <div id="lbStage" class="lb-stage">
+      <img id="lbImg" class="lb-img" src="" alt="" />
+    </div>
+    <div id="lbBottom" class="lb-bottom"></div>
+  </div>
+
+  <!-- Picks Summary & Share Modal -->
+  <div id="picksModalBg" class="picks-modal-bg">
+    <div class="picks-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;font-size:1.08rem;">Your Tagged Picks</h3>
+        <button type="button" id="btnClosePicksModal" class="lb-btn">✕</button>
+      </div>
+      <p style="margin:0;font-size:0.83rem;color:var(--ink-dim);">Copy this list to message back, or tap <strong>Copy Shareable Link</strong> so opening the link on another phone/laptop loads all your selections automatically.</p>
+      <textarea id="picksTextarea" class="picks-textarea" readonly></textarea>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnCopyText" class="dock-btn">📋 Copy Picks Text</button>
+          <button type="button" id="btnCopyLink" class="dock-btn secondary">🔗 Copy Shareable Link</button>
+        </div>
+        <button type="button" id="btnClearPicks" class="lb-btn" style="color:#ff9ebb;">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    const CATALOG = [{"key":"00","id":"#00","title":"World Landforms & Coastal Geography (Locked 150×180 cm Floor Play Rug)","cat":"places","note":"Locked Floor Play Rug + Sheet","tier":"rug","thumb":"thumbs/00.webp","full":"full/00.webp","horiz":false,"w":1167,"h":1400},{"key":"02","id":"#02","title":"Svätý Jur Vineyard Town & Little Carpathians","cat":"places","note":"Slovakia · Spacious 6.3","tier":"locked","thumb":"thumbs/02.webp","full":"full/02.webp","horiz":false,"w":1024,"h":1536},{"key":"03","id":"#03","title":"Slovakia Castles, High Tatras & Danube","cat":"places","note":"Slovakia · Spacious 6.3","tier":"locked","thumb":"thumbs/03.webp","full":"full/03.webp","horiz":false,"w":1024,"h":1536},{"key":"04","id":"#04","title":"Russia Journey — Kamchatka & Lake Baikal to Moscow & St. Petersburg","cat":"places","note":"Spacious 6.3","tier":"locked","thumb":"thumbs/04.webp","full":"full/04.webp","horiz":false,"w":1024,"h":1536},{"key":"05","id":"#05","title":"Cayman Islands Turquoise Reef & Stingray City","cat":"places","note":"Turquoise Lagoon","tier":"locked","thumb":"thumbs/05.webp","full":"full/05.webp","horiz":false,"w":1024,"h":1536},{"key":"07","id":"#07","title":"Ocean Zones — Sunlit Reef to Midnight Abyss","cat":"animals","note":"Midnight-Teal Plaques","tier":"locked","thumb":"thumbs/07.webp","full":"full/07.webp","horiz":false,"w":1024,"h":1536},{"key":"08","id":"#08","title":"Space, Planets & Deep Cosmos","cat":"machines","note":"Deep-Cosmos Plaques","tier":"locked","thumb":"thumbs/08.webp","full":"full/08.webp","horiz":false,"w":1024,"h":1536},{"key":"09","id":"#09","title":"Prehistoric World: Dinosaurs & Volcanoes","cat":"animals","note":"Spacious 6.3","tier":"locked","thumb":"thumbs/09.webp","full":"full/09.webp","horiz":false,"w":1024,"h":1536},{"key":"10","id":"#10","title":"Underground World — Subterranean Cutaway","cat":"machines","note":"Crystal Cavern to Earth's Core","tier":"locked","thumb":"thumbs/10.webp","full":"full/10.webp","horiz":false,"w":1024,"h":1536},{"key":"11","id":"#11","title":"Mega Construction Machines & Waterfront Stadium Bowl","cat":"machines","note":"Round 15 Unified Arena","tier":"r15_new","thumb":"thumbs/11.webp","full":"full/11.webp","horiz":false,"w":1024,"h":1536},{"key":"12","id":"#12","title":"World of Transportation — Mountain Rail to Bustling Harbor","cat":"machines","note":"Round 15 Enriched Harbor","tier":"r15_new","thumb":"thumbs/12.webp","full":"full/12.webp","horiz":false,"w":1024,"h":1536},{"key":"13","id":"#13","title":"World Animals & Biomes Spiral Peninsula","cat":"animals","note":"Round 15 Non-Layered","tier":"r15_new","thumb":"thumbs/13.webp","full":"full/13.webp","horiz":false,"w":1024,"h":1536},{"key":"14","id":"#14","title":"Fantasy Castle, Enchanted Forest & Pirate Cove","cat":"history","note":"Prominent Golden Castle","tier":"locked","thumb":"thumbs/14.webp","full":"full/14.webp","horiz":false,"w":1024,"h":1536},{"key":"15","id":"#15","title":"Sunny Busy Town, Farm & Harbor","cat":"history","note":"Civic & Harbor Life","tier":"locked","thumb":"thumbs/15.webp","full":"full/15.webp","horiz":false,"w":1024,"h":1536},{"key":"16","id":"#16","title":"Florida Keys Island Chain & Seven Mile Bridge","cat":"places","note":"Spacious Turquoise Keys","tier":"locked","thumb":"thumbs/16.webp","full":"full/16.webp","horiz":false,"w":1024,"h":1536},{"key":"17","id":"#17","title":"Pirates of the Caribbean Archipelago & Sea Fort","cat":"history","note":"Spacious 6.3","tier":"locked","thumb":"thumbs/17.webp","full":"full/17.webp","horiz":false,"w":1024,"h":1536},{"key":"18","id":"#18","title":"Canadian Rockies & Boreal Forest Wildlife","cat":"animals","note":"Mountain & Lake Wildlife","tier":"locked","thumb":"thumbs/18.webp","full":"full/18.webp","horiz":false,"w":1024,"h":1536},{"key":"19","id":"#19","title":"African Savanna Wildlife & Mount Kilimanjaro","cat":"animals","note":"Savanna Panorama","tier":"locked","thumb":"thumbs/19.webp","full":"full/19.webp","horiz":false,"w":1024,"h":1536},{"key":"20","id":"#20","title":"Tropical Rainforest Cathedral & River Wildlife","cat":"animals","note":"Round 15 Deep-Jungle Plaques","tier":"r15_new","thumb":"thumbs/20.webp","full":"full/20.webp","horiz":false,"w":1024,"h":1536},{"key":"21","id":"#21","title":"Coral Reef Marine Life Amphitheater","cat":"animals","note":"Round 15 Full-Corner Reef","tier":"r15_new","thumb":"thumbs/21.webp","full":"full/21.webp","horiz":false,"w":1024,"h":1536},{"key":"22","id":"#22","title":"Treasure Island & Skull Cave Lagoon","cat":"history","note":"Pirate Adventure","tier":"locked","thumb":"thumbs/22.webp","full":"full/22.webp","horiz":false,"w":1024,"h":1536},{"key":"23","id":"#23","title":"Enchanted Magical Forest (Spacious Golden-Hour Edition)","cat":"animals","note":"Spacious 6.3","tier":"locked","thumb":"thumbs/23.webp","full":"full/23.webp","horiz":false,"w":1024,"h":1536},{"key":"24","id":"#24","title":"Cute Storybook Medieval Village & Watermill","cat":"history","note":"Round 15 Cute Horse Patch","tier":"r15_new","thumb":"thumbs/24.webp","full":"full/24.webp","horiz":false,"w":1024,"h":1536},{"key":"25","id":"#25","title":"Medieval Castle, Knights, Moat & Jousting Tournament","cat":"history","note":"Classic Castle & Moat","tier":"locked","thumb":"thumbs/25.webp","full":"full/25.webp","horiz":false,"w":1024,"h":1536},{"key":"26","id":"#26","title":"Dragons, Wizard Mountains & Glowing Potion Cottage","cat":"history","note":"Round 15 Potion Cottage","tier":"r15_new","thumb":"thumbs/26.webp","full":"full/26.webp","horiz":false,"w":1024,"h":1536},{"key":"28","id":"#28","title":"Pure Arctic Sea Ice, Polar Bears, Whales & Aurora","cat":"animals","note":"Round 15 Wildlife Focus","tier":"r15_new","thumb":"thumbs/28.webp","full":"full/28.webp","horiz":false,"w":1024,"h":1536},{"key":"29","id":"#29","title":"Prague — City of Bridges, Castle & Vintage Tram","cat":"places","note":"Spacious 6.3","tier":"locked","thumb":"thumbs/29.webp","full":"full/29.webp","horiz":false,"w":1024,"h":1536},{"key":"30","id":"#30","title":"Split & Turquoise Adriatic Coast, Croatia","cat":"places","note":"Diocletian's Palace & Harbor","tier":"locked","thumb":"thumbs/30.webp","full":"full/30.webp","horiz":false,"w":1024,"h":1536},{"key":"32","id":"#32","title":"Bluey's Heeler House Cutaway & Sunny Backyard","cat":"bluey","note":"Round 15 Queenslander Cutaway","tier":"r15_new","thumb":"thumbs/32.webp","full":"full/32.webp","horiz":false,"w":1024,"h":1536},{"key":"33","id":"#33","title":"MSM Ed.1: Plant Island Symphony Sanctuary (Director's Cut)","cat":"msm","note":"30 Interactive Duets","tier":"locked","thumb":"thumbs/33.webp","full":"full/33.webp","horiz":false,"w":1024,"h":1536},{"key":"34","id":"#34","title":"Autumn Arctic Tundra — 30 Species on Crimson Bearberry Hills","cat":"animals","note":"Round 15 Dark High-Contrast Plaques","tier":"r15_new","thumb":"thumbs/34.webp","full":"full/34.webp","horiz":false,"w":1024,"h":1536},{"key":"35","id":"#35","title":"Fluffy Pomeranians & Toy Spitz Garden (Hero Pure-White Volpino Front & Center)","cat":"animals","note":"Round 15 Family Dog Spotlight","tier":"r15_new","thumb":"thumbs/35.webp","full":"full/35.webp","horiz":false,"w":1024,"h":1536},{"key":"37","id":"#37","title":"Artisan Coffee & Matcha Botanical Conservatory","cat":"history","note":"Round 15 Densely Packed Glasshouse","tier":"r15_new","thumb":"thumbs/37.webp","full":"full/37.webp","horiz":false,"w":1024,"h":1536},{"key":"38","id":"#38","title":"MSM Ed.2A: Ethereal Workshop & Plasma-Crystal Spires (Tiny Monsters)","cat":"msm","note":"Round 15 Where's-Waldo Scale","tier":"r15_new","thumb":"thumbs/38.webp","full":"full/38.webp","horiz":false,"w":1024,"h":1536},{"key":"39","id":"#39","title":"MSM Ed.2B: Cloud-Palace & Fire Haven Candlelit Amphitheater","cat":"msm","note":"Pure Carbon-High 6.3","tier":"locked","thumb":"thumbs/39.webp","full":"full/39.webp","horiz":false,"w":1024,"h":1536},{"key":"40","id":"#40","title":"Illustrated Map of Russia & the North Pole (3:2 Horizontal)","cat":"places","note":"Miniature Wildlife & Landmarks","tier":"locked","thumb":"thumbs/40.webp","full":"full/40.webp","horiz":true,"w":1536,"h":1024},{"key":"41","id":"#41","title":"Bluey's Sunlit Brisbane Neighbourhood, Park & Creek","cat":"bluey","note":"Pure Carbon-High 6.3","tier":"locked","thumb":"thumbs/41.webp","full":"full/41.webp","horiz":false,"w":1024,"h":1536},{"key":"43","id":"#43","title":"MSM Ed.3A: Four Natural Elements Musical Crossroads (Tiny Monsters)","cat":"msm","note":"Round 15 Where's-Waldo Scale","tier":"r15_new","thumb":"thumbs/43.webp","full":"full/43.webp","horiz":false,"w":1024,"h":1536},{"key":"44","id":"#44","title":"MSM Ed.3B: Celestial Starlight Observatory & Paironormal Clock-Dome","cat":"msm","note":"Twilight Gold-Rimmed Plaques","tier":"locked","thumb":"thumbs/44.webp","full":"full/44.webp","horiz":false,"w":1024,"h":1536},{"key":"46","id":"#46","title":"Earth's Core & Deep Planetary Interior (Bedrock to Solid Gold Inner Core)","cat":"machines","note":"Round 15 Pure Planetary Geology","tier":"r15_new","thumb":"thumbs/46.webp","full":"full/46.webp","horiz":false,"w":1024,"h":1536},{"key":"47","id":"#47","title":"Banja Luka, Emerald Vrbas & Grand Central","cat":"places","note":"Round 15 With Grand Central","tier":"r15_new","thumb":"thumbs/47.webp","full":"full/47.webp","horiz":false,"w":1024,"h":1536},{"key":"49","id":"#49","title":"MSM Ed.4: Celestial Mechanical Astrolabe & Golden Pipe-Organ","cat":"msm","note":"Sapphire-Gold Plaques","tier":"locked","thumb":"thumbs/49.webp","full":"full/49.webp","horiz":false,"w":1024,"h":1536},{"key":"50","id":"#50","title":"MSM Ed.5: Epic Royal Marble Castle & Banquet Hall","cat":"msm","note":"Pure Carbon-High 6.3","tier":"locked","thumb":"thumbs/50.webp","full":"full/50.webp","horiz":false,"w":1024,"h":1536},{"key":"51","id":"#51","title":"MSM Ed.6: Baby Monster Nursery Giant Hollow-Oak Treehouse (Tiny Babies)","cat":"msm","note":"Round 15 Where's-Waldo Scale","tier":"r15_new","thumb":"thumbs/51.webp","full":"full/51.webp","horiz":false,"w":1024,"h":1536},{"key":"52","id":"#52","title":"MSM Ed.7: Rare Galactic Space Station Cutaway","cat":"msm","note":"Deep-Space Cutaway","tier":"locked","thumb":"thumbs/52.webp","full":"full/52.webp","horiz":false,"w":1024,"h":1536},{"key":"53","id":"#53","title":"MSM Ed.8: Rare Grand Opera House & Musical Express Train","cat":"msm","note":"Opera & Steam Express","tier":"locked","thumb":"thumbs/53.webp","full":"full/53.webp","horiz":false,"w":1024,"h":1536},{"key":"54","id":"#54","title":"MSM Ed.9: Rare Pirate Cove & Singing Galleon","cat":"msm","note":"Pirate Galleon Cutaway","tier":"locked","thumb":"thumbs/54.webp","full":"full/54.webp","horiz":false,"w":1024,"h":1536},{"key":"55","id":"#55","title":"MSM Ed.10: Colossingum Musical Arena & Seaside Carnival Boardwalk (Tiny Monsters)","cat":"msm","note":"Round 15 Where's-Waldo Scale","tier":"r15_new","thumb":"thumbs/55.webp","full":"full/55.webp","horiz":false,"w":1024,"h":1536},{"key":"56","id":"#56","title":"Bluey's Hammerbarn Hardware & Pizza-Oven Cart Adventure","cat":"bluey","note":"Pure Carbon-High 6.3","tier":"locked","thumb":"thumbs/56.webp","full":"full/56.webp","horiz":false,"w":1024,"h":1536},{"key":"57a","id":"#57A","title":"Bluey's Sleepytime Dream Journey (Edition A — Dense Storybook Dream)","cat":"bluey","note":"Printing Both #57A & #57B","tier":"locked","thumb":"thumbs/57a.webp","full":"full/57a.webp","horiz":false,"w":1024,"h":1536},{"key":"57b","id":"#57B","title":"Bluey's Sleepytime Deep-Space Masterpiece (Edition B — Spacious Cosmos)","cat":"bluey","note":"Printing Both #57A & #57B","tier":"locked","thumb":"thumbs/57b.webp","full":"full/57b.webp","horiz":false,"w":1024,"h":1536},{"key":"58","id":"#58","title":"Bluey's Australian Bush Camping & Starry Billabong","cat":"bluey","note":"Fairy-Light Gum Trees","tier":"locked","thumb":"thumbs/58.webp","full":"full/58.webp","horiz":false,"w":1024,"h":1536},{"key":"59","id":"#59","title":"Bluey's Australian Surf Beach, Pelican Pier & Rock Pools","cat":"bluey","note":"Sunny Beach Panorama","tier":"locked","thumb":"thumbs/59.webp","full":"full/59.webp","horiz":false,"w":1024,"h":1536},{"key":"60","id":"#60","title":"Bluey's The Sign Backyard Wedding Celebration","cat":"bluey","note":"Verandah Flower Arch","tier":"locked","thumb":"thumbs/60.webp","full":"full/60.webp","horiz":false,"w":1024,"h":1536},{"key":"61","id":"#61","title":"Bratislava & Blue Danube Golden-Hour Panorama","cat":"places","note":"Round 15 Rich Full-Color Gouache","tier":"r15_new","thumb":"thumbs/61.webp","full":"full/61.webp","horiz":false,"w":1024,"h":1536},{"key":"62","id":"#62","title":"Imperial Vienna, Ringstrasse, Schönbrunn & Café Terrace","cat":"places","note":"Round 15 Rich Sunset Gouache","tier":"r15_new","thumb":"thumbs/62.webp","full":"full/62.webp","horiz":false,"w":1024,"h":1536},{"key":"64","id":"#64","title":"Feudal Japan — Mount Fuji, Sakura Castle & Great Wave","cat":"places","note":"Ukiyo-e / Ghibli Style","tier":"locked","thumb":"thumbs/64.webp","full":"full/64.webp","horiz":false,"w":1024,"h":1536},{"key":"65","id":"#65","title":"Greek Mythology — Mount Olympus to Poseidon's Aegean Sea","cat":"history","note":"Round 15 Seamless Landscape","tier":"r15_new","thumb":"thumbs/65.webp","full":"full/65.webp","horiz":false,"w":1024,"h":1536},{"key":"66","id":"#66","title":"World of the Vikings — Asgard, Bifrost, Fjords & Dragon Longships","cat":"history","note":"Nordic Fjord Panorama","tier":"locked","thumb":"thumbs/66.webp","full":"full/66.webp","horiz":false,"w":1024,"h":1536},{"key":"67","id":"#67","title":"Ice Age Megafauna — Woolly Mammoths, Smilodon & Glaciers","cat":"animals","note":"Prehistoric Megafauna","tier":"locked","thumb":"thumbs/67.webp","full":"full/67.webp","horiz":false,"w":1024,"h":1536},{"key":"68","id":"#68","title":"Slovak High Tatras & Fairy-Tale Mountain Castles","cat":"places","note":"Slovakia Alpine Heritage","tier":"locked","thumb":"thumbs/68.webp","full":"full/68.webp","horiz":false,"w":1024,"h":1536},{"key":"69","id":"#69","title":"Illustrated World Map of Landmarks & Wildlife (3:2 Horizontal)","cat":"places","note":"Full World Panorama","tier":"locked","thumb":"thumbs/69.webp","full":"full/69.webp","horiz":true,"w":1536,"h":1024},{"key":"70","id":"#70","title":"Illustrated Map of Europe (3:2 Horizontal)","cat":"places","note":"European Landmarks & Seas","tier":"locked","thumb":"thumbs/70.webp","full":"full/70.webp","horiz":true,"w":1536,"h":1024},{"key":"71","id":"#71","title":"Prehistoric Sea Monsters — Sunlit Reef to Abyssal Trench","cat":"animals","note":"Spacious Deep-Ocean 6.3","tier":"locked","thumb":"thumbs/71.webp","full":"full/71.webp","horiz":false,"w":1024,"h":1536},{"key":"72","id":"#72","title":"Bioluminescent Forest Lagoon & Glowing Deep-Sea Life","cat":"animals","note":"Wall-Poster Favourite · 33 Species","tier":"locked","thumb":"thumbs/72.webp","full":"full/72.webp","horiz":false,"w":1024,"h":1536},{"key":"73","id":"#73","title":"Santa's Lapland Toy-Factory Chalet & Corkscrew Gift Chute","cat":"history","note":"45° Christmas Cutaway","tier":"locked","thumb":"thumbs/73.webp","full":"full/73.webp","horiz":false,"w":1024,"h":1536},{"key":"74","id":"#74","title":"Colossal 1,000-Year-Old Hollow Tree of Life (~48 Tiny Woodland Critters)","cat":"animals","note":"Round 15 Asymmetric Boughs","tier":"r15_new","thumb":"thumbs/74.webp","full":"full/74.webp","horiz":false,"w":1024,"h":1536},{"key":"75","id":"#75","title":"Nocturnal Nightlife — Moonlit Owls, Foxes & Starry Forest","cat":"animals","note":"Wall-Poster Favourite · 34 Species","tier":"locked","thumb":"thumbs/75.webp","full":"full/75.webp","horiz":false,"w":1024,"h":1536},{"key":"76","id":"#76","title":"Mega Train Terminal, Alpine Bullet Train Viaduct & Deep Subway","cat":"machines","note":"Helical Rail Cutaway","tier":"locked","thumb":"thumbs/76.webp","full":"full/76.webp","horiz":false,"w":1024,"h":1536},{"key":"77","id":"#77","title":"World Trams, Mountain Rack Railways & Harbor Monorails","cat":"machines","note":"Round 15 Cohesive S-Curve Flow","tier":"r15_new","thumb":"thumbs/77.webp","full":"full/77.webp","horiz":false,"w":1024,"h":1536},{"key":"78","id":"#78","title":"Simple Machines 11a: Giant Stained-Glass Clockwork Cathedral","cat":"machines","note":"Meshing Gears & Marble Run","tier":"locked","thumb":"thumbs/78.webp","full":"full/78.webp","horiz":false,"w":1024,"h":1536},{"key":"79","id":"#79","title":"Simple Machines 11b: Hillside Hydraulic Dam, Waterwheels & Steam Hall","cat":"machines","note":"Water & Steam Physics","tier":"locked","thumb":"thumbs/79.webp","full":"full/79.webp","horiz":false,"w":1024,"h":1536},{"key":"80","id":"#80","title":"Simple Machines 11c: Kid Inventors' Robotics & Lever Conservatory","cat":"machines","note":"Brass Automatons & Pulleys","tier":"locked","thumb":"thumbs/80.webp","full":"full/80.webp","horiz":false,"w":1024,"h":1536},{"key":"81","id":"#81","title":"Simple Machines 11d: Rube-Goldberg Morning Breakfast Contraption","cat":"machines","note":"Pancake & Orange-Juice Chain Reaction","tier":"locked","thumb":"thumbs/81.webp","full":"full/81.webp","horiz":false,"w":1024,"h":1536},{"key":"82","id":"#82","title":"Ancient Egypt — Great Pyramid Cutaway, Sphinx, Karnak & Nile","cat":"history","note":"Golden Nile Panorama","tier":"locked","thumb":"thumbs/82.webp","full":"full/82.webp","horiz":false,"w":1024,"h":1536},{"key":"83","id":"#83","title":"Ancient Rome — Aqua Claudia Aqueduct, Colosseum & Tiber Harbor","cat":"history","note":"Roman Engineering Cutaway","tier":"locked","thumb":"thumbs/83.webp","full":"full/83.webp","horiz":false,"w":1024,"h":1536},{"key":"84","id":"#84","title":"Artisan Gelato & French Patisserie Victorian Glasshouse","cat":"history","note":"S-Curve Marble Dessert Counter","tier":"locked","thumb":"thumbs/84.webp","full":"full/84.webp","horiz":false,"w":1024,"h":1536},{"key":"85","id":"#85","title":"Sun-Drenched Italian Amalfi Pizza Grotto & Pasta Steps","cat":"history","note":"Wood-Fired Oven & Lemon Pergola","tier":"locked","thumb":"thumbs/85.webp","full":"full/85.webp","horiz":false,"w":1024,"h":1536},{"key":"86","id":"#86","title":"Grand Symphony Hall — 60 Real Musical Instruments of the World","cat":"history","note":"60 Instruments · Golden Spiral","tier":"locked","thumb":"thumbs/86.webp","full":"full/86.webp","horiz":false,"w":1024,"h":1536},{"key":"87","id":"#87","title":"Grand Clockwork Marble-Run Wonder-Factory (18 Woodland Engineers)","cat":"machines","note":"Pure Astra 6.3 Original","tier":"locked","thumb":"thumbs/87.webp","full":"full/87.webp","horiz":false,"w":1024,"h":1536},{"key":"88","id":"#88","title":"Sunlit Serpentine Glass-Skylight Marble-Run Wonder-Factory","cat":"machines","note":"Continuous Zig-Zag Track","tier":"locked","thumb":"thumbs/88.webp","full":"full/88.webp","horiz":false,"w":1024,"h":1536},{"key":"89","id":"#89","title":"Bluey: Trains, CityCat Ferry & Airport Express Terminal","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/89.webp","full":"full/89.webp","horiz":false,"w":1024,"h":1536},{"key":"90","id":"#90","title":"Bluey: Escape! The 10-Deck Dreamhouse Mega-Car","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/90.webp","full":"full/90.webp","horiz":false,"w":1024,"h":1536},{"key":"91","id":"#91","title":"Bluey: Calypso's Glasshouse School & Giant Fig-Tree Village","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/91.webp","full":"full/91.webp","horiz":false,"w":1024,"h":1536},{"key":"92","id":"#92","title":"Bluey: Cubby! The 100-Cushion Indoor Pillow-Fort Mansion","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/92.webp","full":"full/92.webp","horiz":false,"w":1024,"h":1536},{"key":"93","id":"#93","title":"Bluey: Rug Island — Woven Felt & Marker-Pen Kingdom","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/93.webp","full":"full/93.webp","horiz":false,"w":1024,"h":1536},{"key":"94","id":"#94","title":"Bluey: Grannies Gone Wild! Janet, Rita & Grouchy Granny Muffin","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/94.webp","full":"full/94.webp","horiz":false,"w":1024,"h":1536},{"key":"95","id":"#95","title":"Bluey: Brisbane Twilight Market & Busker's Dance-Mode Street","cat":"bluey","note":"Twilight-Harmonized Plaques","tier":"locked","thumb":"thumbs/95.webp","full":"full/95.webp","horiz":false,"w":1024,"h":1536},{"key":"96","id":"#96","title":"Bluey: Pavlova, Pizza Girls & Chef Bandit's Fancy Restaurant","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/96.webp","full":"full/96.webp","horiz":false,"w":1024,"h":1536},{"key":"97","id":"#97","title":"Bluey: Grandad Mort's Bushland Creek, Tin Cabin & Rowboat Gorge","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/97.webp","full":"full/97.webp","horiz":false,"w":1024,"h":1536},{"key":"98","id":"#98","title":"Bluey: Dragon Quest! Sketchbook Fantasy Kingdom","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/98.webp","full":"full/98.webp","horiz":false,"w":1024,"h":1536},{"key":"99","id":"#99","title":"Bluey: Cricket, Tradies & Lucky's Dad's Backyard Festival","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/99.webp","full":"full/99.webp","horiz":false,"w":1024,"h":1536},{"key":"100","id":"#100","title":"Bluey: Rainy-Day Verandah Dam & Whale-Watching Couch Sea","cat":"bluey","note":"Round 11 Astra 6.3","tier":"locked","thumb":"thumbs/100.webp","full":"full/100.webp","horiz":false,"w":1024,"h":1536},{"key":"101","id":"#101","title":"MSM Ed.11: Wublin & Wubbox Lightning Power-Foundry","cat":"msm","note":"New Expansion · Storm-Indigo Plaques","tier":"expansion_new","thumb":"thumbs/101.webp","full":"full/101.webp","horiz":false,"w":1024,"h":1536},{"key":"102","id":"#102","title":"MSM Ed.12: Seasonal Shanty Floating Festival Barge","cat":"msm","note":"New Expansion · Holiday Ship","tier":"expansion_new","thumb":"thumbs/102.webp","full":"full/102.webp","horiz":false,"w":1024,"h":1536},{"key":"103","id":"#103","title":"MSM Ed.13: Magical Sanctum — Awakening the Giant Enchantler Titan","cat":"msm","note":"New Expansion · Emerald-Gold Plaques","tier":"expansion_new","thumb":"thumbs/103.webp","full":"full/103.webp","horiz":false,"w":1024,"h":1536},{"key":"104","id":"#104","title":"MSM Ed.14: Amber Volcano & Tribal Kayna Thaw Expedition","cat":"msm","note":"New Expansion · Golden Resin Forge","tier":"expansion_new","thumb":"thumbs/104.webp","full":"full/104.webp","horiz":false,"w":1024,"h":1536},{"key":"105","id":"#105","title":"MSM Ed.15: Composer Island — Sheet-Music Rollercoaster & Recording Studio","cat":"msm","note":"New Expansion · Treble-Clef Coaster","tier":"expansion_new","thumb":"thumbs/105.webp","full":"full/105.webp","horiz":false,"w":1024,"h":1536},{"key":"106","id":"#106","title":"MSM Ed.16: Mythical Island — Cataliszt's Dreamspace Moon-Cradle","cat":"msm","note":"New Expansion · Midnight Starlight","tier":"expansion_new","thumb":"thumbs/106.webp","full":"full/106.webp","horiz":false,"w":1024,"h":1536},{"key":"107","id":"#107","title":"MSM Ed.17: Dawn of Fire — Skyship Zeppelin Dock, Starhenge & Juice Market","cat":"msm","note":"New Expansion · Baby Continent","tier":"expansion_new","thumb":"thumbs/107.webp","full":"full/107.webp","horiz":false,"w":1024,"h":1536},{"key":"108","id":"#108","title":"MSM Ed.18: Shugafam Folk-Rock Festival & Monster Tour-Bus Amphitheater","cat":"msm","note":"New Expansion · Redwood Festival","tier":"expansion_new","thumb":"thumbs/108.webp","full":"full/108.webp","horiz":false,"w":1024,"h":1536},{"key":"109","id":"#109","title":"Bluey: Christmas Swim, Verandah Santa & Bartlebee's Poolside Feast!","cat":"bluey","note":"New Expansion · Aussie Summer Xmas","tier":"expansion_new","thumb":"thumbs/109.webp","full":"full/109.webp","horiz":false,"w":1024,"h":1536},{"key":"110","id":"#110","title":"Bluey: Dirt! Mud-Mountain Digger Yard & Mini-Excavator Zone","cat":"bluey","note":"New Expansion · Diggers & Dump Trucks","tier":"expansion_new","thumb":"thumbs/110.webp","full":"full/110.webp","horiz":false,"w":1024,"h":1536},{"key":"111","id":"#111","title":"Bluey: The Sleepover & Faceytalk — Flamingo Queen Muffin's Mansion","cat":"bluey","note":"New Expansion · Evening Cutaway","tier":"expansion_new","thumb":"thumbs/111.webp","full":"full/111.webp","horiz":false,"w":1024,"h":1536},{"key":"112","id":"#112","title":"Bluey: Hospital, Baby Race & Bumpy's Playroom Movie Studio","cat":"bluey","note":"New Expansion · Crayon X-Ray Clinic","tier":"expansion_new","thumb":"thumbs/112.webp","full":"full/112.webp","horiz":false,"w":1024,"h":1536},{"key":"113","id":"#113","title":"Bluey: Road Trip! The Big Peanut, Outback Highway & Grey Nomads Camp","cat":"bluey","note":"New Expansion · Spacious Outback","tier":"expansion_new","thumb":"thumbs/113.webp","full":"full/113.webp","horiz":false,"w":1024,"h":1536},{"key":"114","id":"#114","title":"Bluey: Fairytale — Bandit's 1980s Retro BMX & Beachside Caravan Park","cat":"bluey","note":"New Expansion · 80s Sunset Coast","tier":"expansion_new","thumb":"thumbs/114.webp","full":"full/114.webp","horiz":false,"w":1024,"h":1536},{"key":"115","id":"#115","title":"Bluey: Flat Pack! Cardboard-Box Evolution to Backyard Spaceship","cat":"bluey","note":"New Expansion · Cardboard Kingdom","tier":"expansion_new","thumb":"thumbs/115.webp","full":"full/115.webp","horiz":false,"w":1024,"h":1536},{"key":"116","id":"#116","title":"Bluey: Brisbane South Bank Lagoon, Wheel of Brisbane & Ice-Cream Waltz","cat":"bluey","note":"New Expansion · River & Lagoon","tier":"expansion_new","thumb":"thumbs/116.webp","full":"full/116.webp","horiz":false,"w":1024,"h":1536},{"key":"117","id":"#117","title":"Full-Canvas Giant Pirate Galleon Interior Cutaway","cat":"history","note":"New Round 15 Companion (#17)","tier":"companion_new","thumb":"thumbs/117.webp","full":"full/117.webp","horiz":false,"w":1024,"h":1536},{"key":"118","id":"#118","title":"Densely-Packed Golden-Hour Enchanted Magical Forest","cat":"animals","note":"New Round 15 Companion (#23)","tier":"companion_new","thumb":"thumbs/118.webp","full":"full/118.webp","horiz":false,"w":1024,"h":1536},{"key":"119","id":"#119","title":"Colossal Full-Canvas Densely-Packed Medieval Castle World","cat":"history","note":"New Round 15 Companion (#25)","tier":"companion_new","thumb":"thumbs/119.webp","full":"full/119.webp","horiz":false,"w":1024,"h":1536},{"key":"120","id":"#120","title":"MSM Ed.19: Wide-Panorama Celestial & Magical Sanctuary (36 Tiny Monsters)","cat":"msm","note":"New Round 15 Companion (#44)","tier":"companion_new","thumb":"thumbs/120.webp","full":"full/120.webp","horiz":false,"w":1024,"h":1536},{"key":"121","id":"#121","title":"MSM Ed.20: Warm Golden-Amber & Royal Crimson Sunset Palace (36 Tiny Monsters)","cat":"msm","note":"New Round 15 Companion (#50)","tier":"companion_new","thumb":"thumbs/121.webp","full":"full/121.webp","horiz":false,"w":1024,"h":1536},{"key":"122","id":"#122","title":"Sunny Miami, Palm Islands & Biscayne Bay Marina Ships","cat":"places","note":"New Round 15 Replacement (#27)","tier":"companion_new","thumb":"thumbs/122.webp","full":"full/122.webp","horiz":false,"w":1024,"h":1536}];
+
+    const CATEGORIES = [
+      { id: "all", label: "All Worlds" },
+      { id: "bluey", label: "Bluey" },
+      { id: "msm", label: "My Singing Monsters" },
+      { id: "places", label: "Places & Maps" },
+      { id: "animals", label: "Animals & Nature" },
+      { id: "history", label: "Castles, Pirates, Food & Music" },
+      { id: "machines", label: "Machines, Trains & Space" },
+      { id: "new", label: "New & Updated" },
+      { id: "picked", label: "❤️ Our Picks" }
+    ];
+
+    const TAG_DEFS = [
+      { code: "fav", label: "❤️ Fav", cls: "on-fav" },
+      { code: "p200", label: "🧩 200-pc", cls: "on-p200" },
+      { code: "p500", label: "🧩 500-pc", cls: "on-p500" },
+      { code: "poster", label: "🖼️ Poster", cls: "on-poster" },
+      { code: "skip", label: "✕ Skip Sheet", cls: "on-skip" }
+    ];
+
+    const STORAGE_KEY = "levi_worlds_picks_v1";
+    let picks = {}; // { [key]: { fav:bool, p200:bool, p500:bool, poster:bool, skip:bool } }
+    let activeCat = "all";
+    let viewMode = "grid"; // "grid" | "scroll"
+    let showingMaterials = false;
+    let searchQuery = "";
+    let visibleList = [];
+    let lbIndex = -1;
+    let lbZoomed = false;
+    let lbMaterialMode = false;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2100);
+    }
+
+    function loadPicks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) picks = JSON.parse(raw) || {};
+      } catch (e) { picks = {}; }
+
+      // Check URL hash #picks=fav:02,35;p200:16,32;p500:44;poster:72,75;skip:...
+      if (location.hash && location.hash.startsWith("#picks=")) {
+        try {
+          const enc = decodeURIComponent(location.hash.slice(7));
+          const imported = {};
+          enc.split(";").forEach( group => {
+            const [tag, keysStr] = group.split(":");
+            if (!tag || !keysStr) return;
+            keysStr.split(",").forEach(k => {
+              if (!k) return;
+              if (!imported[k]) imported[k] = {};
+              imported[k][tag] = true;
+            });
+          });
+          if (Object.keys(imported).length > 0) {
+            picks = imported;
+            savePicks();
+            showToast("Loaded shared picks from link!");
+          }
+        } catch (e) {}
+      }
+    }
+
+    function savePicks() {
+      // Clean empty objects
+      for (const k of Object.keys(picks)) {
+        if (!Object.values(picks[k]).some(Boolean)) delete picks[k];
+      }
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(picks)); } catch (e) {}
+      updatePicksDock();
+      renderCategories();
+    }
+
+    function hasAnyPick(key) {
+      const p = picks[key];
+      return !!(p && (p.fav || p.p200 || p.p500 || p.poster || p.skip));
+    }
+
+    function isNewTier(item) {
+      return item.tier === "r15_new" || item.tier === "expansion_new" || item.tier === "companion_new";
+    }
+
+    function toggleTag(key, code) {
+      if (!picks[key]) picks[key] = {};
+      picks[key][code] = !picks[key][code];
+      savePicks();
+
+      // Update card buttons in place without full DOM rebuild
+      const card = document.querySelector(`.card[data-key="${key}"]`);
+      if (card) {
+        card.classList.toggle("is-skipped", !!picks[key]?.skip);
+        card.querySelectorAll(".tag-btn").forEach(btn => {
+          const c = btn.dataset.tag;
+          const def = TAG_DEFS.find(d => d.code === c);
+          btn.classList.toggle(def.cls, !!picks[key]?.[c]);
+        });
+      }
+      if (lbIndex >= 0 && !lbMaterialMode && visibleList[lbIndex]?.key === key) {
+        renderLbTags(key);
+      }
+      if (activeCat === "picked") {
+        renderGallery();
+      }
+    }
+
+    function countForCategory(catId) {
+      if (catId === "all") return CATALOG.length;
+      if (catId === "new") return CATALOG.filter(isNewTier).length;
+      if (catId === "picked") return CATALOG.filter(it => hasAnyPick(it.key)).length;
+      return CATALOG.filter(it => it.cat === catId).length;
+    }
+
+    function renderCategories() {
+      const row = document.getElementById("categoryRow");
+      row.innerHTML = CATEGORIES.map(c => {
+        const cnt = countForCategory(c.id);
+        const isAct = !showingMaterials && activeCat === c.id;
+        return `<button type="button" class="cat-pill ${isAct ? "active" : ""}" data-cat="${c.id}">${c.label}<span class="cnt">(${cnt})</span></button>`;
+      }).join("");
+    }
+
+    function setMaterialsMode(on) {
+      showingMaterials = on;
+      document.getElementById("btnMaterials").classList.toggle("active", on);
+      document.getElementById("materialsSection").classList.toggle("active", on);
+      document.getElementById("gallerySection").style.display = on ? "none" : "block";
+      document.getElementById("searchRow").style.display = on ? "none" : "flex";
+      document.getElementById("viewToggleWrap").style.display = on ? "none" : "inline-flex";
+      renderCategories();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getFilteredItems() {
+      const q = searchQuery.trim().toLowerCase();
+      return CATALOG.filter(it => {
+        if (activeCat === "new" && !isNewTier(it)) return false;
+        else if (activeCat === "picked" && !hasAnyPick(it.key)) return false;
+        else if (activeCat !== "all" && activeCat !== "new" && activeCat !== "picked" && it.cat !== activeCat) return false;
+
+        if (!q) return true;
+        return (
+          it.id.toLowerCase().includes(q) ||
+          it.key.toLowerCase().includes(q) ||
+          it.title.toLowerCase().includes(q) ||
+          it.note.toLowerCase().includes(q) ||
+          it.cat.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderGallery() {
+      visibleList = getFilteredItems();
+      const grid = document.getElementById("posterGrid");
+      grid.classList.toggle("big-scroll", viewMode === "scroll");
+      document.getElementById("resultMeta").textContent = `Showing ${visibleList.length} of ${CATALOG.length} worlds`;
+
+      if (visibleList.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:48px 16px;color:var(--ink-dim);">No matching worlds found. Try clearing your search or switching category tabs.</div>`;
+        return;
+      }
+
+      grid.innerHTML = visibleList.map((it, idx) => {
+        const p = picks[it.key] || {};
+        const imgSrc = viewMode === "scroll" ? it.full : it.thumb;
+        const ratioCls = it.horiz ? "ratio-h" : "ratio-v";
+        let cornerBadge = "";
+        if (it.key === "00") cornerBadge = `<span class="rug-dot">150×180 Rug</span>`;
+        else if (isNewTier(it)) cornerBadge = `<span class="new-dot">Updated</span>`;
+
+        const tagBtns = TAG_DEFS.map(d => {
+          const onCls = p[d.code] ? d.cls : "";
+          return `<button type="button" class="tag-btn ${onCls}" data-action="tag" data-key="${it.key}" data-tag="${d.code}">${d.label}</button>`;
+        }).join("");
+
+        return `
+          <article class="card ${p.skip ? "is-skipped" : ""}" data-key="${it.key}">
+            <div class="card-img-wrap ${ratioCls}" data-action="open" data-idx="${idx}">
+              <img class="card-img" src="${imgSrc}" alt="${it.id} ${it.title.replace(/"/g, '&quot;')}" loading="${idx < 6 ? "eager" : "lazy"}" decoding="async" />
+              <span class="id-badge">${it.id}</span>
+              ${cornerBadge}
+            </div>
+            <div class="card-body">
+              <div>
+                <h2 class="card-title">${it.title}</h2>
+                <p class="card-note">${it.note}</p>
+              </div>
+              <div class="tag-bar">${tagBtns}</div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* Lightbox */
+    function openPosterLightbox(idx) {
+      if (idx < 0 || idx >= visibleList.length) return;
+      lbMaterialMode = false;
+      lbIndex = idx;
+      lbZoomed = false;
+      const it = visibleList[idx];
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lbImg");
+      const stage = document.getElementById("lbStage");
+
+      stage.classList.remove("zoomed");
+      document.getElementById("lbZoomBtn").classList.remove("active");
+      document.getElementById("lbZoomBtn").textContent = "🔍 Zoom 2×";
+
+      document.getElementById("lbTitle").textContent = `${it.id} — ${it.title}`;
+      document.getElementById("lbSub").textContent = `${it.note} · (${idx + 1} of ${visibleList.length})`;
+      img.classList.toggle("horiz", !!it.horiz);
+      img.src = it.full;
+      img.alt = it.title;
+
+      document.getElementById("lbPrev").style.display = visibleList.length > 1 ? "flex" : "none";
+      document.getElementById("lbNext").style.display = visibleList.length > 1 ? "flex" : "none";
+      document.getElementById("lbBottom").style.display = "flex";
+      renderLbTags(it.key);
+
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+
+      // Preload neighbors
+      [idx - 1, idx + 1].forEach(n => {
+        if (n >= 0 && n < visibleList.length) {
+          const pre = new Image();
+          pre.src = visibleList[n].full;
+        }
+      });
+    }
+
+    function openMaterialLightbox(src, title) {
+      lbMaterialMode = true;
+      lbZoomed = false;
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lbImg");
+      const stage = document.getElementById("lbStage");
+
+      stage.classList.remove("zoomed");
+      document.getElementById("lbZoomBtn").classList.remove("active");
+      document.getElementById("lbZoomBtn").textContent = "🔍 Zoom 2×";
+
+      document.getElementById("lbTitle").textContent = title;
+      document.getElementById("lbSub").textContent = "Physical Material & Scale Reference";
+      img.classList.add("horiz");
+      img.src = src;
+      img.alt = title;
+
+      document.getElementById("lbPrev").style.display = "none";
+      document.getElementById("lbNext").style.display = "none";
+      document.getElementById("lbBottom").style.display = "none";
+
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function renderLbTags(key) {
+      const p = picks[key] || {};
+      document.getElementById("lbBottom").innerHTML = TAG_DEFS.map(d => {
+        const onCls = p[d.code] ? d.cls : "";
+        return `<button type="button" class="tag-btn ${onCls}" data-lb-tag="${d.code}" data-key="${key}">${d.label}</button>`;
+      }).join("");
+    }
+
+    function toggleLbZoom() {
+      lbZoomed = !lbZoomed;
+      const stage = document.getElementById("lbStage");
+      const btn = document.getElementById("lbZoomBtn");
+      stage.classList.toggle("zoomed", lbZoomed);
+      btn.classList.toggle("active", lbZoomed);
+      btn.textContent = lbZoomed ? "🔍 Fit Screen" : "🔍 Zoom 2×";
+      if (lbZoomed) {
+        // Center scroll roughly
+        requestAnimationFrame(() => {
+          stage.scrollLeft = Math.max(0, (stage.scrollWidth - stage.clientWidth) / 2);
+          stage.scrollTop = Math.max(0, (stage.scrollHeight - stage.clientHeight) / 5);
+        });
+      }
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      document.getElementById("lbImg").src = "";
+      document.body.style.overflow = "";
+      lbIndex = -1;
+    }
+
+    function stepLightbox(delta) {
+      if (lbMaterialMode || visibleList.length <= 1) return;
+      const next = (lbIndex + delta + visibleList.length) % visibleList.length;
+      openPosterLightbox(next);
+    }
+
+    /* Picks Summary & Share */
+    function buildPicksGroups() {
+      const groups = { p200: [], p500: [], poster: [], fav: [], skip: [] };
+      CATALOG.forEach(it => {
+        const p = picks[it.key];
+        if (!p) return;
+        for (const k of Object.keys(groups)) {
+          if (p[k]) groups[k].push(it);
+        }
+      });
+      return groups;
+    }
+
+    function updatePicksDock() {
+      const g = buildPicksGroups();
+      const totalTagged = CATALOG.filter(it => hasAnyPick(it.key)).length;
+      const dock = document.getElementById("picksDock");
+      dock.classList.toggle("visible", totalTagged > 0);
+      const parts = [];
+      if (g.p200.length) parts.push(`🧩200: ${g.p200.length}`);
+      if (g.p500.length) parts.push(`🧩500: ${g.p500.length}`);
+      if (g.poster.length) parts.push(`🖼️Poster: ${g.poster.length}`);
+      if (g.fav.length) parts.push(`❤️Fav: ${g.fav.length}`);
+      if (g.skip.length) parts.push(`✕Skip: ${g.skip.length}`);
+      document.getElementById("picksSummaryText").textContent = parts.join(" · ") || `${totalTagged} tagged`;
+    }
+
+    function buildPicksSummaryText() {
+      const g = buildPicksGroups();
+      const lines = ["Levi's Worlds — Our Print Picks:"];
+      const fmt = arr => arr.map(it => `${it.id} (${it.title.split(" — ")[0].split(" (")[0]})`).join(", ");
+      if (g.p200.length) lines.push(`\n🧩 200-Piece Puzzles (${g.p200.length}):\n` + fmt(g.p200));
+      if (g.p500.length) lines.push(`\n🧩 500-Piece Puzzles (${g.p500.length}):\n` + fmt(g.p500));
+      if (g.poster.length) lines.push(`\n🖼️ Cotton Wall Posters (${g.poster.length}):\n` + fmt(g.poster));
+      if (g.fav.length) lines.push(`\n❤️ Favourites (${g.fav.length}):\n` + fmt(g.fav));
+      if (g.skip.length) lines.push(`\n✕ Skip Waterproof Sheet (${g.skip.length}):\n` + fmt(g.skip));
+      return lines.join("\n");
+    }
+
+    function buildShareableUrl() {
+      const g = buildPicksGroups();
+      const chunks = [];
+      for (const code of ["fav", "p200", "p500", "poster", "skip"]) {
+        if (g[code].length) {
+          chunks.push(`${code}:${g[code].map(it => it.key).join(",")}`);
+        }
+      }
+      const base = location.href.split("#")[0];
+      return chunks.length ? `${base}#picks=${chunks.join(";")}` : base;
+    }
+
+    function openPicksModal() {
+      document.getElementById("picksTextarea").value = buildPicksSummaryText();
+      document.getElementById("picksModalBg").classList.add("open");
+    }
+
+    /* Event Delegation */
+    document.addEventListener("DOMContentLoaded", () => {
+      loadPicks();
+      renderCategories();
+      renderGallery();
+      updatePicksDock();
+
+      document.getElementById("btnMaterials").addEventListener("click", () => {
+        setMaterialsMode(!showingMaterials);
+      });
+
+      document.getElementById("categoryRow").addEventListener("click", e => {
+        const pill = e.target.closest(".cat-pill");
+        if (!pill) return;
+        activeCat = pill.dataset.cat;
+        if (showingMaterials) setMaterialsMode(false);
+        renderCategories();
+        renderGallery();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      document.getElementById("viewToggleWrap").addEventListener("click", e => {
+        const btn = e.target.closest(".view-btn");
+        if (!btn) return;
+        viewMode = btn.dataset.view;
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderGallery();
+      });
+
+      const sInput = document.getElementById("searchInput");
+      const sClear = document.getElementById("searchClear");
+      sInput.addEventListener("input", () => {
+        searchQuery = sInput.value;
+        sClear.style.display = searchQuery ? "block" : "none";
+        renderGallery();
+      });
+      sClear.addEventListener("click", () => {
+        sInput.value = "";
+        searchQuery = "";
+        sClear.style.display = "none";
+        renderGallery();
+      });
+
+      document.getElementById("posterGrid").addEventListener("click", e => {
+        const tagBtn = e.target.closest("[data-action='tag']");
+        if (tagBtn) {
+          e.stopPropagation();
+          toggleTag(tagBtn.dataset.key, tagBtn.dataset.tag);
+          return;
+        }
+        const openWrap = e.target.closest("[data-action='open']");
+        if (openWrap) {
+          openPosterLightbox( Number(openWrap.dataset.idx) );
+        }
+      });
+
+      document.getElementById("materialsSection").addEventListener("click", e => {
+        const card = e.target.closest(".mat-photo-card");
+        if (card) {
+          openMaterialLightbox(card.dataset.matImg, card.dataset.matTitle);
+        }
+      });
+
+      // Lightbox events
+      document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+      document.getElementById("lbZoomBtn").addEventListener("click", toggleLbZoom);
+      document.getElementById("lbImg").addEventListener("click", toggleLbZoom);
+      document.getElementById("lbPrev").addEventListener("click", () => stepLightbox(-1));
+      document.getElementById("lbNext").addEventListener("click", () => stepLightbox(1));
+      document.getElementById("lbStage").addEventListener("click", e => {
+        if (e.target.id === "lbStage") closeLightbox();
+      });
+      document.getElementById("lbBottom").addEventListener("click", e => {
+        const btn = e.target.closest("[data-lb-tag]");
+        if (btn) toggleTag(btn.dataset.key, btn.dataset.lbTag);
+      });
+
+      // Touch swipe in lightbox when not zoomed
+      let touchStartX = 0, touchStartY = 0;
+      const lbStage = document.getElementById("lbStage");
+      lbStage.addEventListener("touchstart", e => {
+        if (lbZoomed || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      lbStage.addEventListener("touchend", e => {
+        if (lbZoomed || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          stepLightbox(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      document.addEventListener("keydown", e => {
+        if (!document.getElementById("lightbox").classList.contains("open")) return;
+        if (e.key === "Escape") closeLightbox();
+        else if (e.key === "ArrowLeft" && !lbZoomed) stepLightbox(-1);
+        else if (e.key === "ArrowRight" && !lbZoomed) stepLightbox(1);
+      });
+
+      // Picks modal
+      document.getElementById("btnOpenPicks").addEventListener("click", openPicksModal);
+      document.getElementById("btnClosePicksModal").addEventListener("click", () => {
+        document.getElementById("picksModalBg").classList.remove("open");
+      });
+      document.getElementById("picksModalBg").addEventListener("click", e => {
+        if (e.target.id === "picksModalBg") document.getElementById("picksModalBg").classList.remove("open");
+      });
+      document.getElementById("btnCopyText").addEventListener("click", async () => {
+        const txt = buildPicksSummaryText();
+        try { await navigator.clipboard.writeText(txt); } catch (e) {
+          document.getElementById("picksTextarea").select();
+          document.execCommand("copy");
+        }
+        showToast("Copied picks summary!");
+      });
+      document.getElementById("btnCopyLink").addEventListener("click", async () => {
+        const url = buildShareableUrl();
+        history.replaceState(null, "", url);
+        try { await navigator.clipboard.writeText(url); } catch (e) {}
+        showToast("Copied shareable link with your picks!");
+      });
+      document.getElementById("btnClearPicks").addEventListener("click", () => {
+        if (!confirm("Clear all tagged picks?")) return;
+        picks = {};
+        savePicks();
+        history.replaceState(null, "", location.href.split("#")[0]);
+        document.getElementById("picksModalBg").classList.remove("open");
+        renderGallery();
+      });
+    });
+  </script>
+</body>
+</html>
